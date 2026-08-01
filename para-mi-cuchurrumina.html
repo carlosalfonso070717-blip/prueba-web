@@ -157,6 +157,7 @@
     transform-style:preserve-3d;
     filter:drop-shadow(0 22px 30px var(--shadow));
     -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
     isolation:isolate;
   }
   .envelope:focus-visible{ outline:3px solid var(--gold); outline-offset:6px; border-radius:6px; }
@@ -324,6 +325,8 @@
     font-size:1.1rem;
     line-height:1;
     cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
     z-index:2;
   }
   .close:hover{ background:var(--rose); color:var(--paper-card); border-color:var(--rose); }
@@ -548,7 +551,7 @@
     for (var f = 0; f < 9; f++){
       var u = el("use", {
         href: "#petal",
-        x: (f * 11 + 3) + "vw", y: "-10",
+        x: (f * 11 + 3), y: "-10",
         width: "2.4", height: "3.6",
         fill: fallColors[f % fallColors.length]
       });
