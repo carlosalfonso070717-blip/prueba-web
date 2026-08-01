@@ -1,0 +1,598 @@
+<title>Para mi cuchurrumina · Día de la Novia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --paper:#FBF1E7;
+    --paper-card:#FFF9F2;
+    --ink:#3B2530;
+    --ink-soft:#7A5A63;
+    --rose:#C1607A;
+    --rose-deep:#8E3B54;
+    --tulip:#C23955;
+    --tulip-light:#EB93A3;
+    --tulip-dark:#8C2740;
+    --peony:#F0B9C9;
+    --peony-mid:#E38FA8;
+    --peony-deep:#C9587D;
+    --rose-highlight:#F3C9D4;
+    --peony-highlight:#FBE6ED;
+    --tulip-highlight:#F6BEC8;
+    --sage:#8A9B78;
+    --sage-deep:#586946;
+    --gold:#C9A15A;
+    --sky-top:#F7DFCB;
+    --sky-bottom:#F1C7B1;
+    --ground-top:#C9A97C;
+    --ground-bottom:#8E7A50;
+    --backdrop:rgba(59,37,48,.42);
+    --shadow:rgba(90,50,40,.28);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#241922;
+      --paper-card:#2C1F29;
+      --ink:#F4E5EA;
+      --ink-soft:#D2A8B6;
+      --rose:#E58AA0;
+      --rose-deep:#F3A9BB;
+      --tulip:#E0637C;
+      --tulip-light:#F1A4B4;
+      --tulip-dark:#9E3752;
+      --peony:#E9A6BE;
+      --peony-mid:#DE84A5;
+      --peony-deep:#C4577F;
+      --rose-highlight:#F6CBDA;
+      --peony-highlight:#F6D3E0;
+      --tulip-highlight:#F3ADBB;
+      --sage:#7C9169;
+      --sage-deep:#9DB088;
+      --gold:#E0BD7C;
+      --sky-top:#241621;
+      --sky-bottom:#3C2331;
+      --ground-top:#4A3626;
+      --ground-bottom:#2A1D16;
+      --backdrop:rgba(10,6,10,.6);
+      --shadow:rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#241922; --paper-card:#2C1F29; --ink:#F4E5EA; --ink-soft:#D2A8B6;
+    --rose:#E58AA0; --rose-deep:#F3A9BB; --tulip:#E0637C; --tulip-light:#F1A4B4; --tulip-dark:#9E3752;
+    --peony:#E9A6BE; --peony-mid:#DE84A5; --peony-deep:#C4577F; --sage:#7C9169; --sage-deep:#9DB088;
+    --rose-highlight:#F6CBDA; --peony-highlight:#F6D3E0; --tulip-highlight:#F3ADBB;
+    --gold:#E0BD7C; --sky-top:#241621; --sky-bottom:#3C2331; --ground-top:#4A3626; --ground-bottom:#2A1D16;
+    --backdrop:rgba(10,6,10,.6); --shadow:rgba(0,0,0,.5);
+  }
+  :root[data-theme="light"]{
+    --paper:#FBF1E7; --paper-card:#FFF9F2; --ink:#3B2530; --ink-soft:#7A5A63;
+    --rose:#C1607A; --rose-deep:#8E3B54; --tulip:#C23955; --tulip-light:#EB93A3; --tulip-dark:#8C2740;
+    --peony:#F0B9C9; --peony-mid:#E38FA8; --peony-deep:#C9587D; --sage:#8A9B78; --sage-deep:#586946;
+    --rose-highlight:#F3C9D4; --peony-highlight:#FBE6ED; --tulip-highlight:#F6BEC8;
+    --gold:#C9A15A; --sky-top:#F7DFCB; --sky-bottom:#F1C7B1; --ground-top:#C9A97C; --ground-bottom:#8E7A50;
+    --backdrop:rgba(59,37,48,.42); --shadow:rgba(90,50,40,.28);
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    min-height:100vh;
+    background:linear-gradient(180deg,var(--sky-top),var(--sky-bottom) 60%,var(--sky-bottom));
+    color:var(--ink);
+    font-family:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  .eyebrow{
+    font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    font-size:.72rem;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--rose-deep);
+    margin:0 0 .6em;
+  }
+
+  /* ---------- scene ---------- */
+  .scene{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:8vh 1.25rem 210px;
+    text-align:center;
+  }
+
+  .titleblock{ max-width:36rem; margin-top:2vh; }
+  .titleblock h1{
+    font-family:"Big Caslon","Iowan Old Style",Georgia,"Times New Roman",serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(2rem,6vw,3.4rem);
+    line-height:1.15;
+    margin:0 0 .5rem;
+    text-wrap:balance;
+  }
+  .titleblock .hint{
+    font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    font-size:.85rem;
+    color:var(--ink-soft);
+    letter-spacing:.02em;
+    margin:0;
+  }
+
+  .bouquet{
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    pointer-events:none;
+    overflow:visible;
+    z-index:0;
+  }
+
+  .envelope-wrap{
+    position:relative;
+    margin-top:6vh;
+    perspective:1400px;
+    z-index:2;
+  }
+  .side-flowers{
+    position:absolute;
+    top:50%; left:50%;
+    width:560px; max-width:80vw; height:260px;
+    transform:translate(-50%,-46%);
+    pointer-events:none;
+    z-index:1;
+  }
+
+  .envelope{
+    position:relative;
+    z-index:2;
+    width:min(320px,72vw);
+    aspect-ratio:3/2;
+    background:none;
+    border:0;
+    padding:0;
+    cursor:pointer;
+    transform-style:preserve-3d;
+    filter:drop-shadow(0 22px 30px var(--shadow));
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+    isolation:isolate;
+  }
+  .envelope:focus-visible{ outline:3px solid var(--gold); outline-offset:6px; border-radius:6px; }
+
+  .envelope-body{
+    position:absolute; inset:0;
+    background:linear-gradient(155deg,var(--paper-card),var(--paper));
+    border-radius:6px;
+    box-shadow:inset 0 0 0 1px var(--shadow);
+  }
+  .envelope-pocket{
+    position:absolute; inset:0;
+    overflow:hidden;
+    border-radius:6px;
+  }
+  .envelope-pocket::before,
+  .envelope-pocket::after{
+    content:"";
+    position:absolute;
+    top:0; width:60%; height:100%;
+    background:linear-gradient(160deg,var(--rose-deep) 0%,var(--tulip-dark) 120%);
+    opacity:.16;
+  }
+  .envelope-pocket::before{ left:-10%; clip-path:polygon(0 0,100% 0,42% 100%,0 100%); }
+  .envelope-pocket::after{ right:-10%; clip-path:polygon(0 0,100% 0,100% 100%,58% 100%); }
+
+  .envelope-flap{
+    position:absolute;
+    top:0; left:0; width:100%; height:66%;
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    background:linear-gradient(160deg,var(--tulip),var(--rose-deep));
+    transform-origin:top center;
+    transition:transform .7s cubic-bezier(.62,.14,.22,1);
+    backface-visibility:hidden;
+    z-index:3;
+  }
+  .envelope-flap::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(160deg,var(--paper-card),var(--paper));
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform:rotateY(180deg);
+    backface-visibility:hidden;
+  }
+  .envelope.is-open .envelope-flap{ transform:rotateX(180deg); }
+
+  .envelope-seal{
+    position:absolute;
+    top:56%; left:50%;
+    width:44px; height:44px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,var(--gold),var(--rose-deep) 75%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 3px 8px var(--shadow);
+    z-index:4;
+    transition:opacity .35s ease,transform .35s ease;
+    font-size:1.1rem;
+  }
+  .envelope.is-open .envelope-seal{ opacity:0; transform:translate(-50%,-50%) scale(.4) rotate(25deg); }
+
+  .envelope-caption{
+    margin-top:1.1rem;
+    font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- garden strip ---------- */
+  .garden{
+    position:fixed;
+    left:0; right:0; bottom:0;
+    width:100%;
+    height:190px;
+    z-index:1;
+    pointer-events:none;
+  }
+  .garden .ground{ fill:url(#groundGrad); }
+  .flower-head{ filter:drop-shadow(0 1.5px 2px rgba(0,0,0,.2)); }
+
+  /* ---------- backdrop + letter ---------- */
+  .backdrop{
+    position:fixed; inset:0;
+    background:var(--backdrop);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .45s ease;
+    z-index:10;
+    backdrop-filter:blur(2px);
+  }
+  .backdrop.is-visible{ opacity:1; pointer-events:auto; }
+
+  .letter{
+    position:fixed;
+    top:50%; left:50%;
+    width:min(560px,90vw);
+    max-height:86vh;
+    transform:translate(-50%,-46%) scale(.72);
+    opacity:0;
+    pointer-events:none;
+    background:var(--paper-card);
+    border-radius:10px;
+    box-shadow:0 30px 60px var(--shadow),0 0 0 1px rgba(0,0,0,.03);
+    transition:transform .5s cubic-bezier(.2,.7,.3,1),opacity .4s ease;
+    z-index:11;
+    overflow:hidden;
+  }
+  .letter.is-open{
+    transform:translate(-50%,-50%) scale(1);
+    opacity:1;
+    pointer-events:auto;
+  }
+  .letter-scroll{
+    max-height:86vh;
+    overflow-y:auto;
+    padding:2.6rem 2.4rem 2.8rem;
+    position:relative;
+  }
+  .letter-corner{
+    position:absolute;
+    width:120px; height:120px;
+    pointer-events:none;
+    opacity:.9;
+  }
+  .letter-corner.tl{ top:-18px; left:-18px; }
+  .letter-corner.tr{ top:-18px; right:-18px; transform:scaleX(-1); }
+
+  .letter-head{ text-align:center; margin-bottom:1.6rem; position:relative; }
+  .letter-head h2{
+    font-family:"Big Caslon","Iowan Old Style",Georgia,"Times New Roman",serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(1.5rem,4.4vw,2.1rem);
+    margin:0;
+    text-wrap:balance;
+  }
+
+  .poem{
+    max-width:34rem;
+    margin:0 auto;
+    font-size:clamp(1rem,2.4vw,1.14rem);
+    line-height:1.85;
+  }
+  .poem p{ margin:0 0 1.4em; }
+  .poem p:last-child{ margin-bottom:0; }
+
+  .signoff{
+    margin:1.8rem auto 0;
+    text-align:center;
+    font-style:italic;
+    color:var(--rose-deep);
+    font-size:1.05rem;
+  }
+
+  .close{
+    position:absolute;
+    top:14px; right:14px;
+    width:36px; height:36px;
+    border-radius:50%;
+    border:1px solid var(--ink-soft);
+    background:var(--paper-card);
+    color:var(--ink);
+    font-size:1.1rem;
+    line-height:1;
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    z-index:2;
+  }
+  .close:hover{ background:var(--rose); color:var(--paper-card); border-color:var(--rose); }
+  .close:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+
+  /* ---------- falling petals ---------- */
+  .petal-fall{
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:1;
+    overflow:hidden;
+  }
+  .petal-fall use{
+    opacity:.5;
+    animation:drift linear infinite;
+  }
+  @keyframes drift{
+    from{ transform:translate(var(--x,0),-10vh) rotate(0deg); }
+    to{ transform:translate(calc(var(--x,0) + 40px),110vh) rotate(300deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .envelope-flap,.envelope-seal,.letter,.backdrop{ transition-duration:.01s; }
+    .petal-fall{ display:none; }
+  }
+
+  @media (max-width:520px){
+    .side-flowers{ display:none; }
+    .letter-scroll{ padding:2.2rem 1.4rem 2.2rem; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="petal" viewBox="0 0 44 62">
+      <path d="M22,60 C2,48 -2,22 9,9 C13,2 31,2 35,9 C46,22 42,48 22,60 Z"/>
+    </symbol>
+    <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--ground-top)"/>
+      <stop offset="1" stop-color="var(--ground-bottom)"/>
+    </linearGradient>
+    <radialGradient id="gradRose" cx="38%" cy="24%" r="85%">
+      <stop offset="0%" stop-color="var(--rose-highlight)"/>
+      <stop offset="100%" stop-color="var(--rose)"/>
+    </radialGradient>
+    <radialGradient id="gradPeony" cx="38%" cy="24%" r="85%">
+      <stop offset="0%" stop-color="var(--peony-highlight)"/>
+      <stop offset="100%" stop-color="var(--peony)"/>
+    </radialGradient>
+    <radialGradient id="gradTulip" cx="34%" cy="18%" r="90%">
+      <stop offset="0%" stop-color="var(--tulip-highlight)"/>
+      <stop offset="100%" stop-color="var(--tulip)"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<div class="scene">
+  <header class="titleblock">
+    <p class="eyebrow">Día de la Novia</p>
+    <h1>Para mi cuchurrumina</h1>
+    <p class="hint">Toca el sobre para abrirlo</p>
+  </header>
+
+  <div class="envelope-wrap">
+    <svg class="side-flowers" id="sideFlowers" viewBox="0 0 560 260" aria-hidden="true"></svg>
+    <button class="envelope" id="envelopeBtn" type="button" aria-expanded="false" aria-controls="letter">
+      <span class="envelope-body"></span>
+      <span class="envelope-pocket"></span>
+      <span class="envelope-flap"></span>
+      <span class="envelope-seal" aria-hidden="true">&#10084;</span>
+    </button>
+  </div>
+  <p class="envelope-caption">Un sobre, un poema, un jardín</p>
+</div>
+
+<svg class="garden" id="gardenSvg" viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true">
+  <rect class="ground" x="0" y="70" width="1000" height="120"/>
+</svg>
+
+<svg class="petal-fall" id="petalFall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+<div class="backdrop" id="backdrop"></div>
+
+<section class="letter" id="letter" role="dialog" aria-modal="true" aria-label="Poema para el Día de la Novia" aria-hidden="true">
+  <button class="close" id="closeBtn" type="button" aria-label="Cerrar carta">&times;</button>
+  <div class="letter-scroll">
+    <svg class="letter-corner tl" id="cornerTL" viewBox="0 0 120 120" aria-hidden="true"></svg>
+    <svg class="letter-corner tr" id="cornerTR" viewBox="0 0 120 120" aria-hidden="true"></svg>
+    <div class="letter-head">
+      <p class="eyebrow">Día de la Novia</p>
+      <h2>Para mi cuchurrumina</h2>
+    </div>
+    <div class="poem">
+      <p>En este jardín de tinta y de papel<br>
+      planto rosas que no temen al invierno,<br>
+      tulipanes que abren solo cuando llega<br>
+      tu nombre, despacio, como un verso tierno.</p>
+
+      <p>Cuchurrumina, hoy el calendario insiste<br>
+      en llamarte «novia», y yo sonrío,<br>
+      porque hace tiempo que te llamo «mi todo»<br>
+      en el idioma antiguo de lo mío.</p>
+
+      <p>Eres peonía que se abre sin apuro,<br>
+      tulipán que guarda el sol de la mañana,<br>
+      rosa que florece incluso entre el espino<br>
+      de los días grises y las cosas que nos cansan.</p>
+
+      <p>No prometo un jardín que nunca cambie;<br>
+      prometo regarlo aunque llueva o truene,<br>
+      elegirte en cada estación, cada silencio,<br>
+      en todo lo que empieza y en lo que viene.</p>
+    </div>
+    <p class="signoff">Feliz Día de la Novia. Te elijo, hoy y siempre.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs){
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  function petal(angle, scale, fill){
+    return el("use", {
+      href: "#petal",
+      transform: "rotate(" + angle + ") scale(" + scale + ") translate(-22,-60)",
+      fill: fill
+    });
+  }
+
+  var palettes = {
+    rose:  { outer: "url(#gradRose)", mid: "var(--rose)", inner: "var(--rose-deep)" },
+    tulip: { back: "var(--tulip-dark)", side: "url(#gradTulip)", front: "var(--tulip-light)" },
+    peony: { outer: "url(#gradPeony)", mid: "var(--peony-mid)", inner: "var(--peony-deep)" }
+  };
+
+  // A handful of large, closely-overlapping petals per ring reads as a
+  // rounded bloom; many thin, widely-spaced ones read as scattered confetti.
+  function flowerHead(type, scale){
+    var g = el("g", { "class": "flower-head" });
+    var p = palettes[type];
+    if (type === "rose") {
+      for (var a = 0; a < 360; a += 60) g.appendChild(petal(a, 1.2 * scale, p.outer));
+      for (var b = 30; b < 360; b += 72) g.appendChild(petal(b, .8 * scale, p.mid));
+      for (var c = 10; c < 360; c += 120) g.appendChild(petal(c, .48 * scale, p.inner));
+      g.appendChild(el("circle", { r: 3 * scale, fill: p.inner }));
+    } else if (type === "tulip") {
+      g.appendChild(petal(0, .88 * scale, p.back));
+      g.appendChild(petal(-27, 1.08 * scale, p.side));
+      g.appendChild(petal(27, 1.08 * scale, p.side));
+      g.appendChild(petal(0, scale, p.front));
+    } else if (type === "peony") {
+      for (var d = 0; d < 360; d += 51.4) g.appendChild(petal(d, 1.18 * scale, p.outer));
+      for (var e = 26; e < 360; e += 51.4) g.appendChild(petal(e, .84 * scale, p.mid));
+      for (var f = 0; f < 360; f += 60) g.appendChild(petal(f, .5 * scale, p.inner));
+      for (var i = 0; i < 5; i++){
+        var ang = i * 72 * Math.PI / 180;
+        g.appendChild(el("circle", {
+          cx: Math.cos(ang) * 1.6 * scale, cy: Math.sin(ang) * 1.6 * scale,
+          r: 1 * scale, fill: "var(--gold)"
+        }));
+      }
+    }
+    return g;
+  }
+
+  function planted(svg, type, cx, cy, scale, groundY){
+    var wrap = el("g", { transform: "translate(" + cx + "," + cy + ")" });
+    if (groundY !== undefined){
+      var h = groundY - cy;
+      wrap.appendChild(el("path", {
+        d: "M0,0 C -7," + (h*.3) + " 7," + (h*.6) + " 0," + h,
+        stroke: "var(--sage-deep)", "stroke-width": 3.4, fill: "none", "stroke-linecap": "round"
+      }));
+      var leafA = petal(-90, .46 * scale, "var(--sage)");
+      leafA.setAttribute("transform", "translate(0," + (h*.32) + ") " + leafA.getAttribute("transform"));
+      wrap.appendChild(leafA);
+      var leafB = petal(95, .42 * scale, "var(--sage)");
+      leafB.setAttribute("transform", "translate(0," + (h*.55) + ") " + leafB.getAttribute("transform"));
+      wrap.appendChild(leafB);
+    }
+    wrap.appendChild(flowerHead(type, scale));
+    svg.appendChild(wrap);
+  }
+
+  // bottom garden strip
+  var garden = document.getElementById("gardenSvg");
+  var order = ["tulip","peony","rose","tulip","peony","rose","tulip","peony","rose"];
+  var scales = { tulip: .64, rose: .66, peony: .52 };
+  var cys = { tulip: 58, rose: 70, peony: 88 };
+  order.forEach(function(type, i){
+    var cx = 50 + i * (900 / (order.length - 1));
+    planted(garden, type, cx, cys[type], scales[type], 178);
+  });
+
+  // flowers flanking the envelope
+  var side = document.getElementById("sideFlowers");
+  planted(side, "peony", 26, 158, .44, 250);
+  planted(side, "tulip", 70, 118, .48, 250);
+  planted(side, "rose", 534, 158, .48, 250);
+  planted(side, "peony", 490, 120, .4, 250);
+
+  // letter corner flourishes (no stems)
+  var tl = document.getElementById("cornerTL");
+  var g1 = el("g", { transform: "translate(30,30) rotate(-12)" });
+  g1.appendChild(flowerHead("peony", .55));
+  tl.appendChild(g1);
+
+  var tr = document.getElementById("cornerTR");
+  var g2 = el("g", { transform: "translate(30,30) rotate(10)" });
+  g2.appendChild(flowerHead("rose", .55));
+  tr.appendChild(g2);
+
+  // falling petals
+  var fall = document.getElementById("petalFall");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduced){
+    var fallColors = ["var(--rose)","var(--tulip-light)","var(--peony)"];
+    for (var f = 0; f < 9; f++){
+      var u = el("use", {
+        href: "#petal",
+        x: (f * 11 + 3), y: "-10",
+        width: "2.4", height: "3.6",
+        fill: fallColors[f % fallColors.length]
+      });
+      u.style.setProperty("--x", (Math.random() * 6 - 3) + "vw");
+      u.style.animationDuration = (14 + Math.random() * 10) + "s";
+      u.style.animationDelay = (Math.random() * 12) + "s";
+      fall.appendChild(u);
+    }
+  }
+
+  // envelope open / close
+  var btn = document.getElementById("envelopeBtn");
+  var letter = document.getElementById("letter");
+  var backdrop = document.getElementById("backdrop");
+  var closeBtn = document.getElementById("closeBtn");
+
+  function onKeydown(e){ if (e.key === "Escape") close(); }
+
+  function open(){
+    btn.classList.add("is-open");
+    btn.setAttribute("aria-expanded", "true");
+    backdrop.classList.add("is-visible");
+    letter.classList.add("is-open");
+    letter.setAttribute("aria-hidden", "false");
+    document.addEventListener("keydown", onKeydown);
+    setTimeout(function(){ closeBtn.focus(); }, 350);
+  }
+  function close(){
+    btn.classList.remove("is-open");
+    btn.setAttribute("aria-expanded", "false");
+    backdrop.classList.remove("is-visible");
+    letter.classList.remove("is-open");
+    letter.setAttribute("aria-hidden", "true");
+    document.removeEventListener("keydown", onKeydown);
+    btn.focus();
+  }
+
+  btn.addEventListener("click", function(){
+    btn.classList.contains("is-open") ? close() : open();
+  });
+  closeBtn.addEventListener("click", close);
+  backdrop.addEventListener("click", close);
+})();
+</script>
